@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Modern Mystery: Cyber Investigation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fa-solid fa-terminal"></i> SQL Modern Mystery</div>
+        <div class="badge"><i class="fa-solid fa-shield-halved"></i> Cyber Crime Unit</div>
+    </header>
+
+    <main>
+        <section class="panel briefing-panel">
+            <h2><i class="fa-solid fa-file-invoice"></i> Case Briefing</h2>
+            <hr>
+            <p><strong>The Incident:</strong> On June 9, 2026, the Lead Server Architecture Engineer at <em>OmniCorp</em> was locked out of the core network mainframe. A malicious file encrypted the systems.</p>
+            <p><strong>The Clue:</strong> Security intercepted a corrupted network log snippet from that night. A security guard named <strong>"Officer Marcus"</strong> mentioned interviewing two key witnesses who saw someone run out of the server closet, but his notes are scattered across the company database tables.</p>
+            
+            <h3><i class="fa-solid fa-database"></i> Available Database Schema</h3>
+            <ul class="schema-list">
+                <li><code>security_logs</code> (id, staff_name, timestamp, event_description)</li>
+                <li><code>witness_statements</code> (witness_id, name, transcript)</li>
+                <li><code>employees</code> (emp_id, name, role, access_level, car_model)</li>
+            </ul>
+
+            <div class="hint-box">
+                <i class="fa-solid fa-lightbulb"></i> <strong>First Step:</strong> Try searching the <code>security_logs</code> table for clues or mentions related to <strong>"Marcus"</strong> to find your target witnesses!
+            </div>
+        </section>
+
+        <section class="panel workspace-panel">
+            <div class="editor-container">
+                <div class="pane-header"><i class="fa-solid fa-code"></i> Write SQL Query</div>
+                <textarea id="sql-editor" spellcheck="false">SELECT * FROM security_logs WHERE event_description LIKE '%Marcus%';</textarea>
+                <button class="btn btn-execute" onclick="executeQuery()"><i class="fa-solid fa-play"></i> Run Query</button>
+            </div>
+
+            <div class="results-container">
+                <div class="pane-header"><i class="fa-solid fa-table"></i> Query Results</div>
+                <div id="output-table-wrapper" class="table-wrapper">
+                    <p class="placeholder-text">Execute a valid SQL query to populate data output rows...</p>
+                </div>
+            </div>
+
+            <div class="accusation-container">
+                <div class="pane-header"><i class="fa-solid fa-handcuffs"></i> File Final Criminal Charges</div>
+                <div class="accusation-inputs">
+                    <input type="text" id="suspect-input" placeholder="Enter Saboteur's Full Name...">
+                    <button class="btn btn-accuse" onclick="verifySuspect()">Apprehend Suspect</button>
+                </div>
+                <div id="game-feedback" class="feedback"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
